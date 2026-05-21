@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Anto</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      background:linear-gradient(135deg,#f7f4f0,#ece8e2,#e6e2dc);
+      font-family:'Montserrat',sans-serif;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .bg-blur{
+      position:absolute;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.6);
+      filter:blur(100px);
+      animation:float 10s ease-in-out infinite;
+      z-index:1;
+    }
+
+    .bg-blur:nth-child(1){
+      top:-120px;
+      left:-90px;
+    }
+
+    .bg-blur:nth-child(2){
+      bottom:-120px;
+      right:-90px;
+      animation-delay:3s;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-20px);
+      }
+    }
+
+    .envelope-wrapper{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      width:100%;
+      max-width:360px;
+      z-index:3;
+    }
+
+    .envelope{
+      width:280px;
+      height:180px;
+      position:relative;
+      cursor:pointer;
+      transition:all .5s ease;
+      z-index:5;
+    }
+
+    .envelope:hover{
+      transform:translateY(-5px);
+    }
+
+    .envelope-front{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:#fcfbfa;
+      border-radius:6px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      overflow:hidden;
+    }
+
+    .envelope-front::before,
+    .envelope-front::after{
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:#f1ede7;
+      transform:rotate(45deg);
+    }
+
+    .envelope-front::before{
+      top:90px;
+      left:-95px;
+    }
+
+    .envelope-front::after{
+      top:90px;
+      right:-95px;
+    }
+
+    .envelope-flap{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:#e9e3db;
+      clip-path:polygon(0 0,50% 52%,100% 0);
+      transform-origin:top;
+      transition:transform .8s ease;
+      border-radius:6px;
+      z-index:4;
+    }
+
+    .tap-text{
+      position:absolute;
+      bottom:22px;
+      width:100%;
+      text-align:center;
+      color:#8d857a;
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+      font-size:.92rem;
+      letter-spacing:1px;
+      z-index:5;
+      transition:opacity .4s ease;
+    }
+
+    .paper{
+      max-width:340px;
+      width:100%;
+      opacity:0;
+      transform:translateY(-20px) scale(.96);
+      pointer-events:none;
+      transition:all 1s ease;
+      background:rgba(255,255,255,0.78);
+      backdrop-filter:blur(18px);
+      border-radius:16px;
+      padding:28px 20px;
+      box-shadow:0 20px 50px rgba(120,110,100,.12);
+      position:absolute;
+      top:0;
+      border:1px solid rgba(255,255,255,.7);
+      z-index:2;
+    }
+
+    .paper::before{
+      content:'';
+      position:absolute;
+      inset:12px;
+      border-radius:10px;
+      border:1px solid rgba(223,215,204,.5);
+      pointer-events:none;
+    }
+
+    .flower{
+      text-align:center;
+      font-size:20px;
+      margin-bottom:16px;
+      color:#b7ab99;
+      animation:sway 4s ease-in-out infinite;
+    }
+
+    @keyframes sway{
+      0%,100%{
+        transform:rotate(-2deg);
+      }
+      50%{
+        transform:rotate(2deg);
+      }
+    }
+
+    h1{
+      text-align:center;
+      font-size:1.7rem;
+      color:#4d4944;
+      margin-bottom:22px;
+      font-family:'Playfair Display',serif;
+      font-weight:400;
+    }
+
+    .message{
+      color:#55514b;
+      font-size:.93rem;
+      line-height:1.85;
+      font-family:'Playfair Display',serif;
+    }
+
+    .message p{
+      margin-bottom:18px;
+    }
+
+    .footer{
+      margin-top:28px;
+      text-align:right;
+      color:#7a746c;
+      font-size:1rem;
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+    }
+
+    .petal{
+      position:fixed;
+      color:rgba(200,190,180,.35);
+      animation:rise 10s linear infinite;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    @keyframes rise{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+      }
+
+      20%{
+        opacity:1;
+      }
+
+      to{
+        transform:translateY(-120px) translateX(80px) rotate(180deg);
+        opacity:0;
+      }
+    }
+
+    @media (max-width:480px){
+
+      .envelope{
+        width:250px;
+        height:165px;
+      }
+
+      .paper{
+        max-width:300px;
+        padding:24px 18px;
+      }
+
+      h1{
+        font-size:1.5rem;
+      }
+
+      .message{
+        font-size:.9rem;
+        line-height:1.75;
+      }
+
+      .footer{
+        font-size:.95rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-blur"></div>
+  <div class="bg-blur"></div>
+
+  <div class="envelope-wrapper">
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+
+      <div class="tap-text" id="tapText">
+        abrir con cariño
+      </div>
+    </div>
+
+    <div class="paper" id="paper">
+
+      <h1>Para Anto ✧ </h1>
+
+      <div class="message">
+
+        <p>
+          No puedo quitarte la fiebre ni la tos… pero sí puedo darte unos lirios y recordarte lo muchísimo que me importas.
+        </p>
+
+        <p>
+          Quería darte algo que haga que estos días se sientan aunque sea un poquito más bonitos.
+        </p>
+
+        <p>
+          Y mientras te recuperas, aquí tienes a alguien que piensa mucho en ti y que solo quiere verte mejor <33
+        </p>
+
+      </div>
+
+      <div class="footer">
+        — Manuel
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function openLetter(){
+
+      const paper = document.getElementById('paper');
+      const envelope = document.getElementById('envelope');
+      const flap = document.querySelector('.envelope-flap');
+      const tapText = document.getElementById('tapText');
+
+      flap.style.transform = 'rotateX(140deg)';
+      tapText.style.opacity = '0';
+
+      setTimeout(() => {
+
+        envelope.style.opacity = '0';
+        envelope.style.transform = 'translateY(15px) scale(.95)';
+
+        paper.style.opacity = '1';
+        paper.style.transform = 'translateY(0) scale(1)';
+        paper.style.pointerEvents = 'auto';
+        paper.style.position = 'relative';
+
+      },700);
+
+    }
+
+    function createPetal(){
+
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+
+      const items = ['✧','◦','<33'];
+
+      petal.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+      petal.style.left = Math.random() * window.innerWidth + 'px';
+      petal.style.animationDuration = (8 + Math.random() * 5) + 's';
+      petal.style.fontSize = (10 + Math.random() * 8) + 'px';
+
+      document.body.appendChild(petal);
+
+      setTimeout(()=>{
+        petal.remove();
+      },12000);
+
+    }
+
+    setInterval(createPetal,1200);
+
+  </script>
+
+</body>
+</html>
